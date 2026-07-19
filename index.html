@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi，我是管玉月 |  个人主页官网</title>
+<meta name="description" content="管玉月 - 西安交通大学硕士，AI/商业化/策略/平台产品经理，多段大厂产品实习，SSCI学术科研">
+<meta name="keywords" content="产品经理,AIGC,收益管理,西安交通大学,管玉月">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        dark: '#07070c',
+        'dark-card': '#0d0d14',
+        'dark-elevated': '#13131c',
+        neon: '#9d4edd',
+        'neon-dim': '#7b3aaf',
+        'neon-glow': '#b76eff',
+      },
+      fontFamily: {
+        inter: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     🔧 一键配置区 - 所有可替换内容集中在此，方便批量修改
+     ═══════════════════════════════════════════════════════════════════ -->
+<script>
+const CONFIG = {
+  /* 【替换个人照片】 - 头像图片链接 */
+  avatarUrl: '头像.jpg',
+
+  /* 【简历PDF下载链接】 */
+  resumePdfUrl: 'https://giaguanyy7.github.io/管玉月-西安交通大学-硕士-2027届.pdf',
+
+  /* 【社交链接】 */
+  githubUrl: 'https://github.com/',
+  paper1Url: 'https://www.mdpi.com/2079-8954/11/5/214', /* 第一篇论文链接 */
+  paper2Url: 'https://www.sciencedirect.com/science/article/pii/S2444569X25001702', /* 第二篇论文链接 */
+  paper3Url: '#', /* 第三篇论文链接 */
+
+  /* 【项目截图占位图 - 9个项目对应9张图】 */
+  projectImages: [
+    'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=340&fit=crop', /* 1. AIGC广告 */
+    'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&h=340&fit=crop', /* 2. 游戏短视频 */
+    'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&h=340&fit=crop', /* 3. 漫剧平台 */
+    'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=340&fit=crop', /* 4. 酒店RMS */
+    'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=340&fit=crop', /* 5. AI定价Agent */
+    'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&h=340&fit=crop', /* 6. AI Agent管理 */
+    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=340&fit=crop', /* 7. B端AI平台 */
+    'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&h=340&fit=crop', /* 8. 合规审鉴 */
+    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=340&fit=crop', /* 9. AaaS超市 */
+  ],
+};
+</script>
+
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   🎨 基础样式 & 全局变量
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+  --bg-dark: #07070c;
+  --bg-card: rgba(13, 13, 20, 0.6);
+  --bg-glass: rgba(20, 20, 32, 0.45);
+  --bg-glass-hover: rgba(30, 28, 48, 0.55);
+  --border-glass: rgba(157, 78, 221, 0.12);
+  --border-glass-hover: rgba(157, 78, 221, 0.4);
+  --neon: #9d4edd;
+  --neon-glow: #b76eff;
+  --neon-dim: #7b3aaf;
+  --text-primary: #f0eef6;
+  --text-secondary: #a8a3b8;
+  --text-muted: #6b6580;
+  --glass-blur: 20px;
+  --transition-base: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon-dim) var(--bg-dark);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--neon-dim); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   🪟 液态玻璃材质系统
+   ═══════════════════════════════════════════════════════════════════ */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  border: 1px solid var(--border-glass);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: all var(--transition-base);
+}
+
+.glass:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-glass-hover);
+  box-shadow:
+    0 12px 40px rgba(157, 78, 221, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateY(-4px);
+}
+
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border: 1px solid var(--border-glass);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    0 0 0 0 rgba(157, 78, 221, 0),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: all var(--transition-base);
+}
+
+.glass-card:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-glass-hover);
+  transform: translateY(-6px);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.35),
+    0 0 20px rgba(157, 78, 221, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ✨ 霓虹紫呼吸灯动画
+   ═══════════════════════════════════════════════════════════════════ */
+@keyframes breathe {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(157, 78, 221, 0.05),
+      0 0 20px rgba(157, 78, 221, 0.02);
+    border-color: rgba(157, 78, 221, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 15px rgba(157, 78, 221, 0.12),
+      0 0 35px rgba(157, 78, 221, 0.05);
+    border-color: rgba(157, 78, 221, 0.28);
+  }
+}
+
+.breathe-border {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe-avatar {
+  0%, 100% {
+    box-shadow:
+      0 0 12px rgba(157, 78, 221, 0.08),
+      0 0 30px rgba(157, 78, 221, 0.03);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(157, 78, 221, 0.18),
+      0 0 45px rgba(157, 78, 221, 0.07);
+  }
+}
+
+.breathe-avatar {
+  animation: breathe-avatar 5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   📜 滚动淡入动画
+   ═══════════════════════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   🔢 数据高亮 hover 效果
+   ═══════════════════════════════════════════════════════════════════ */
+.data-highlight {
+  color: var(--neon-glow);
+  font-weight: 700;
+  transition: all var(--transition-base);
+  cursor: default;
+  display: inline;
+}
+
+.data-highlight:hover {
+  transform: scale(1.08);
+  text-shadow: 0 0 12px rgba(157, 78, 221, 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   📊 技能进度条
+   ═══════════════════════════════════════════════════════════════════ */
+.skill-bar-track {
+  background: rgba(157, 78, 221, 0.08);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--neon-dim), var(--neon), var(--neon-glow));
+  transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 8px rgba(157, 78, 221, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   🧭 导航栏
+   ═══════════════════════════════════════════════════════════════════ */
+.nav-bar {
+  background: rgba(7, 7, 12, 0.5);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border-bottom: 1px solid rgba(157, 78, 221, 0.06);
+  transition: all var(--transition-base);
+}
+
+.nav-bar.scrolled {
+  background: rgba(7, 7, 12, 0.85);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-bottom: 1px solid rgba(157, 78, 221, 0.12);
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-base);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--neon);
+  transition: width var(--transition-base);
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   🔝 回到顶部按钮
+   ═══════════════════════════════════════════════════════════════════ */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-base);
+  z-index: 50;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  border-color: var(--border-glass-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(157, 78, 221, 0.12);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   🌗 明暗模式切换
+   ═══════════════════════════════════════════════════════════════════ */
+.theme-toggle {
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(157, 78, 221, 0.15);
+  border: 1px solid rgba(157, 78, 221, 0.2);
+  cursor: pointer;
+  position: relative;
+  transition: all var(--transition-base);
+}
+
+.theme-toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 27px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fbbf24;
+  transition: all var(--transition-base);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
+}
+
+.theme-toggle.light::after {
+  left: 3px;
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.3);
+}
+
+/* 亮色模式覆盖 */
+body.light-mode {
+  --bg-dark: #f5f3f8;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-glass: rgba(255, 255, 255, 0.55);
+  --bg-glass-hover: rgba(255, 255, 255, 0.7);
+  --border-glass: rgba(157, 78, 221, 0.15);
+  --border-glass-hover: rgba(157, 78, 221, 0.35);
+  --text-primary: #1a1028;
+  --text-secondary: #5a4f6b;
+  --text-muted: #8b7fa0;
+}
+
+body.light-mode {
+  background-color: #f5f3f8;
+  color: #1a1028;
+}
+
+body.light-mode .glass,
+body.light-mode .glass-card,
+body.light-mode .nav-bar,
+body.light-mode .back-to-top {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(157, 78, 221, 0.12);
+}
+
+body.light-mode .glass:hover,
+body.light-mode .glass-card:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+body.light-mode .nav-bar.scrolled {
+  background: rgba(245, 243, 248, 0.9);
+}
+
+body.light-mode .section-divider {
+  background: linear-gradient(90deg, transparent, rgba(157,78,221,0.15), transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   🎯 其他全局组件
+   ═══════════════════════════════════════════════════════════════════ */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(157,78,221,0.2), transparent);
+  border: none;
+  margin: 0 auto;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--neon-dim), var(--neon));
+  color: #fff;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 20px rgba(157, 78, 221, 0.2);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(157, 78, 221, 0.35);
+}
+
+.btn-glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.btn-glass:hover {
+  border-color: var(--border-glass-hover);
+  background: var(--bg-glass-hover);
+  transform: translateY(-2px);
+}
+
+.tag-pill {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(157, 78, 221, 0.1);
+  color: var(--neon-glow);
+  border: 1px solid rgba(157, 78, 221, 0.15);
+  letter-spacing: 0.02em;
+}
+
+/* Hero 视差背景网格 */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(157,78,221,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(157,78,221,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+/* 移动端导航菜单 */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(7, 7, 12, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  z-index: 100;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+.mobile-menu a {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+/* Toast 提示 */
+.toast {
+  position: fixed;
+  top: 5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(157,78,221,0.2);
+  color: var(--text-primary);
+  background: var(--bg-glass);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 110;
+}
+
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links-desktop { display: none !important; }
+}
+</style>
+</head>
+
+<body class="font-inter light-mode">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     🧭 顶部固定导航栏 - 液态玻璃磨砂效果
+     ═══════════════════════════════════════════════════════════════════ -->
+<nav id="navbar" class="nav-bar fixed top-0 left-0 right-0 z-50 px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto flex items-center justify-between h-16">
+    <a href="#hero" class="text-lg font-bold tracking-tight" style="color: var(--neon-glow);">Welcome！</a>
+
+    <!-- Desktop nav links -->
+    <div class="nav-links-desktop flex items-center gap-8">
+      <a href="#education" class="nav-link">教育</a>
+      <a href="#experience" class="nav-link">实习</a>
+      <a href="#projects" class="nav-link">项目</a>
+      <a href="#research" class="nav-link">科研</a>
+      <a href="#skills" class="nav-link">技能</a>
+      <a href="#contact" class="nav-link">联系</a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <div class="flex items-center gap-3">
+      <div class="hamburger" id="hamburgerBtn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- 移动端菜单 -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#education" onclick="closeMobileMenu()">教育</a>
+  <a href="#experience" onclick="closeMobileMenu()">实习</a>
+  <a href="#projects" onclick="closeMobileMenu()">项目</a>
+  <a href="#research" onclick="closeMobileMenu()">科研</a>
+  <a href="#skills" onclick="closeMobileMenu()">技能</a>
+  <a href="#contact" onclick="closeMobileMenu()">联系</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     🌟 Hero 首屏 - 全屏视差背景
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background: var(--bg-dark);">
+  <!-- 视差网格背景 -->
+  <div class="hero-grid" id="heroGrid"></div>
+
+  <!-- 柔光装饰 -->
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl pointer-events-none" style="background: radial-gradient(circle, rgba(157,78,221,0.15), transparent 70%);"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full opacity-15 blur-3xl pointer-events-none" style="background: radial-gradient(circle, rgba(123,58,175,0.12), transparent 70%);"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-6 py-24 flex flex-col items-center text-center">
+    <!-- 【替换个人照片】头像 -->
+    <div class="breathe-avatar rounded-full overflow-hidden mb-8 border-2 cursor-pointer transition-all duration-300 hover:scale-105"
+         style="width: 8rem; height: 8rem; border-color: rgba(157,78,221,0.3);"
+         id="avatarContainer">
+      <img id="avatarImg"
+           src="头像.jpg"
+           alt="管玉月"
+           class="w-full h-full object-cover"
+           onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center text-3xl font-bold\' style=\'background:linear-gradient(135deg,rgba(157,78,221,0.2),rgba(123,58,175,0.15));color:var(--neon-glow);\'>管</div>';">
+    </div>
+
+    <!-- 主标题 -->
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4" style="letter-spacing: -0.02em;">
+      你好，我是管玉月
+    </h1>
+
+    <!-- 副标题标签 -->
+    <div class="flex flex-wrap justify-center gap-2 mb-6">
+      <span class="tag-pill">2027届 西安交通大学硕士</span>
+      <span class="tag-pill">产品经理</span>
+      <span class="tag-pill">学术科研作者</span>
+    </div>
+
+    <!-- 一句话简介 -->
+    <p class="text-base md:text-lg max-w-2xl leading-relaxed mb-10" style="color: var(--text-secondary);">
+      西安交通大学工商管理专业硕士，多段产品实习，覆盖AIGC广告生产投放、AIGC内容消费、OTA收益管理系统、AI Agent、B端AI平台；复合实践背景，搭配项目管理、行研经历，兼具产品思维、项目统筹能力与商业分析思维。
+    </p>
+
+    <!-- 核心按钮 -->
+    <div class="flex flex-wrap gap-4 justify-center mb-8">
+      <a href="https://giaguanyy7.github.io/管玉月-西安交通大学-硕士-2027届.pdf" id="resumeDownloadBtn" class="btn-primary" download="管玉月-西安交通大学-硕士-2027届.pdf">
+        📥 下载电子版简历
+      </a>
+      <a href="#projects" class="btn-glass">
+        🚀 项目作品集
+      </a>
+    </div>
+
+    <!-- 联系方式 -->
+    <p class="text-sm" style="color: var(--text-muted);">
+      📧 guanyuyue7@163.com &nbsp;|&nbsp; 📱 17616059568
+    </p>
+  </div>
+
+  <!-- 滚动提示 -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce">
+    <span class="text-xs" style="color: var(--text-muted);">向下滚动</span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--neon);">
+      <path d="M10 4v12m0 0l-4-4m4 4l4-4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     🎓 教育背景模块 - 双玻璃卡片并排
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="education" class="relative py-24 px-6" style="background: var(--bg-dark);">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 reveal">教育背景</h2>
+    <p class="text-center mb-16 reveal" style="color: var(--text-muted); font-size: 0.9rem;">Academic Foundation</p>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- 西安交通大学 -->
+      <div class="glass-card breathe-border p-8 reveal reveal-delay-1 relative overflow-hidden">
+        <img src="西安交通大学.png" alt="" class="absolute inset-0 w-full h-full object-cover" style="opacity:0.2;">
+        <div class="absolute inset-0" style="background: rgba(255,255,255,0.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: 1.25rem;"></div>
+        <div class="relative z-10">
+        <div class="flex items-start justify-between mb-4 flex-wrap gap-2">
+          <div>
+            <h3 class="text-xl font-bold mb-1">西安交通大学</h3>
+            <p class="text-sm" style="color: var(--text-secondary);">硕士 · 2024.09 - 2027.06</p>
+          </div>
+          <span class="tag-pill">985/C9</span>
+        </div>
+        <div class="mb-4">
+          <p class="text-sm font-medium mb-1" style="color: var(--text-primary);">管理学院 · 工商管理</p>
+          <p class="text-sm" style="color: var(--text-muted);">核心课程：高级管理研究、企业数智化转型、供应链管理、营销渠道管理</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-pill">研究生学业奖学金</span>
+        </div>
+        </div>
+      </div>
+
+      <!-- 山东大学 -->
+      <div class="glass-card breathe-border p-8 reveal reveal-delay-2 relative overflow-hidden">
+        <img src="山东大学.png" alt="" class="absolute inset-0 w-full h-full object-cover" style="opacity:0.2;">
+        <div class="absolute inset-0" style="background: rgba(255,255,255,0.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); border-radius: 1.25rem;"></div>
+        <div class="relative z-10">
+        <div class="flex items-start justify-between mb-4 flex-wrap gap-2">
+          <div>
+            <h3 class="text-xl font-bold mb-1">山东大学</h3>
+            <p class="text-sm" style="color: var(--text-secondary);">本科 · 2020.09 - 2024.06</p>
+          </div>
+          <span class="tag-pill">985/211</span>
+        </div>
+        <div class="mb-4">
+          <p class="text-sm font-medium mb-1" style="color: var(--text-primary);">商学院 · 专业排名 <span class="data-highlight">1/96</span> · 绩点 <span class="data-highlight">91.74</span></p>
+          <p class="text-sm" style="color: var(--text-muted);">保研至西安交通大学</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-pill">国家奖学金</span>
+          <span class="tag-pill">山东大学优秀毕业生</span>
+          <span class="tag-pill">3×三好学生</span>
+          <span class="tag-pill">3×学业奖学金</span>
+          <span class="tag-pill">5×特长奖学金</span>
+          <span class="tag-pill">5×社会实践奖</span>
+          <span class="tag-pill">2×校级科研立项奖</span>
+          <span class="tag-pill">优秀学生干部</span>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider max-w-4xl">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     💼 实习经历板块 - 时间倒序，大厂分段玻璃大卡片
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="experience" class="relative py-24 px-6" style="background: var(--bg-dark);">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 reveal">实习经历</h2>
+    <p class="text-center mb-16 reveal" style="color: var(--text-muted); font-size: 0.9rem;">Industry Experience · Top-tier Internet Companies</p>
+
+    <div class="space-y-8">
+
+      <!-- 1. 字节跳动 -->
+      <div class="glass-card breathe-border p-8 reveal">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden" style="background: rgba(157,78,221,0.1);"><img src="字节跳动.jpg" alt="字节跳动" class="w-full h-full object-cover rounded-xl"></div>
+            <div>
+              <h3 class="text-xl font-bold">字节跳动</h3>
+              <p class="text-sm" style="color: var(--text-secondary);">产品经理 · 2026.04 - 至今</p>
+            </div>
+          </div>
+          <span class="tag-pill">内容消费 · AIGC广告</span>
+        </div>
+
+        <div class="space-y-5 mt-6">
+          <!-- 项目1 -->
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 直播AIGC广告全链路投放优化</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 问题洞察与策略优化：对素材生产﹣推送﹣创编﹣投放全链路开展漏斗拆解与关键问题定位，根据各环节折损率，沉淀对应的影响因素并分级，采取措施优化，实现跑量效果提升 <span class="data-highlight">1k → 7w/d</span></li>
+              <li>• 数据监控与看板建设：直播AIGC素材跑量数据监控，分析生产投放效果波动，推动游戏行业AIGC全链路看板建设上线，提升数据链路排查效率
+              <li>• 制定gtm产品力标准，探索生产策略迭代：根据项目跑量效果，从消耗、arpu、计费比、roi等维度评估输出更加合理的产品力标准；分品类探索新的适配直播的AIGC生产策略及其他长期优化项</li>
+            </ul>
+          </div>
+
+          <!-- 项目2 -->
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 游戏短视频AIGC素材生产策略设计</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 素材分析与套路抽象：对游戏行业大盘在跑素材进行结构分析，明确分品类素材套路及适用性，筛选AIGC可落地策略，为后续短视频素材生产明确方向＆做好物料基建</li>
+              <li>• 生产链路设计与可行性验证：通过PE、手搓demo验证可行性，明确AI生产的过程和边界，沉淀客户物料收集标准并设计生产链路，口播/角色图鉴完成头客验证并建设自动化链路，推动游戏大盘AIGC季度切片<span class="data-highlight">471w/d</span>，消耗渗透提升<span class="data-highlight">2.5pp</span>，撬动客户共创</li>
+            </ul>
+          </div>
+
+          <!-- 项目3 -->
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 巨量有戏IP漫剧全域自动化产品</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 搭建预审壁垒：实现AIGC短漫剧文本-图片-视频审核结论披露，提升客户采纳率和成片过审率，上线首周服务<span class="data-highlight">4家</span>版权客户</li>
+              <li>• 智能选本：打通版权小说库并建设小说/漫剧榜单，提供让所有用户识别高潜力好剧的智能选本能力，提升榜单渗透和选本测出率</li>
+              <li>• 剧本优化探索：以剧本-情绪为切入点，探索自动修复用户流失节点的产品化/自动化链路，根据情绪曲线改写高跳出率片段ab验证mvp收益，提升视频完播率，上线并做原片替换</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 美团 -->
+      <div class="glass-card breathe-border p-8 reveal">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden" style="background: rgba(255,191,36,0.1);"><img src="美团.jpg" alt="美团" class="w-full h-full object-cover rounded-xl"></div>
+            <div>
+              <h3 class="text-xl font-bold">美团</h3>
+              <p class="text-sm" style="color: var(--text-secondary);">产品经理 · 2025.10 - 2026.02</p>
+            </div>
+          </div>
+          <span class="tag-pill">OTA · 收益管理</span>
+        </div>
+
+        <div class="space-y-5 mt-6">
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 酒店RMS精细化收益定价系统</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 实现美团酒店管理、代运营模式下，合规控商的目标，搭建适配于OTA、酒管集团通用的收益管理系统，实现从粗放式通用定价向精细化分层定价升级，提升定价策略效果和管店人效，实现商家GMV提升<span class="data-highlight">6%+</span>以及策略采纳率提升</li>
+              <li>• 定价系统与定价策略设计：结合美团住宿收益定价的各种业务场景、复杂策略，抽象出不同层级价格生效链路。协同算法、运营团队，分场景探索复杂精准的定价策略体系并推动系统落地，将其转化为清晰、可执行的平台化解决方案，实现美团入住GMV排名提升的商家占比<span class="data-highlight">85%</span></li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 商家端AI Agent经营赋能工具</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 设计定价AI Agent，通过大模型+规则引擎赋能商家智能定价决策</li>
+              <li>• 降低了中小商家定价决策门槛，提升定价效率与收益</li>
+              <li>• AI定价建议采纳率持续提升，验证AI对商家的经营赋能价值</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 腾讯 -->
+      <div class="glass-card breathe-border p-8 reveal">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden" style="background: rgba(66,185,131,0.1);"><img src="腾讯.png" alt="腾讯" class="w-full h-full object-cover rounded-xl"></div>
+            <div>
+              <h3 class="text-xl font-bold">腾讯</h3>
+              <p class="text-sm" style="color: var(--text-secondary);">项目管理 · 2025.06 - 2025.09</p>
+            </div>
+          </div>
+          <span class="tag-pill">项目管理 · AI Agent</span>
+        </div>
+
+        <div class="mt-6">
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 天美AI Agent研发项目管理</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 负责天美工作室AI Agent研发项目管控，协调跨团队资源推进</li>
+              <li>• 搭建项目进度追踪与风险预警机制，优化研发流程</li>
+              <li>• 任务完成率从 <span class="data-highlight">60% → 90%-100%</span>，项目交付效率显著提升</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 彩讯科技股份有限公司 -->
+      <div class="glass-card breathe-border p-8 reveal">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden" style="background: rgba(96,165,250,0.1);"><img src="彩讯科技.png" alt="彩讯科技" class="w-full h-full object-cover rounded-xl"></div>
+            <div>
+              <h3 class="text-xl font-bold">彩讯科技股份有限公司</h3>
+              <p class="text-sm" style="color: var(--text-secondary);">产品经理 · 2025.01 - 2025.05</p>
+            </div>
+          </div>
+          <span class="tag-pill">B端 · AI平台</span>
+        </div>
+
+        <div class="space-y-5 mt-6">
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 B端AI内容生产分发平台 (0-1)</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 0-1搭建AI内容生产分发平台，实现企业级AI内容自动化生产与多渠道分发</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 企业智能合规审鉴系统</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 搭建智能合规审核平台，进行内容合规自动审核与风控</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 AaaS云服务能力超市三端重构</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 迭代AaaS能力超市，完成管理端、运营端、用户端三端产品重构</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 中国移动 -->
+      <div class="glass-card breathe-border p-8 reveal">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden" style="background: rgba(59,130,246,0.1);"><img src="中国移动.png" alt="中国移动" class="w-full h-full object-cover rounded-xl"></div>
+            <div>
+              <h3 class="text-xl font-bold">中国移动</h3>
+              <p class="text-sm" style="color: var(--text-secondary);">行业研究 · 2023.12 - 2024.03</p>
+            </div>
+          </div>
+          <span class="tag-pill">行业研究</span>
+        </div>
+
+        <div class="mt-6">
+          <div class="p-5 rounded-xl" style="background: rgba(157,78,221,0.04); border: 1px solid rgba(157,78,221,0.08);">
+            <h4 class="font-semibold mb-2">📌 量化分析与行业研究</h4>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-secondary);">
+              <li>• 开展行业/产品相关调研，进行用户需求以及市场数据分析，撰写行业研究报告</li>
+              <li>• 跟踪行业经营创新动态，完成定期、不定期竞争分析工作</li>
+              <li>• 完成万余条品牌营销案例量化研究，运用内容/情感分析洞察消费趋势与品牌营销风向</li>
+              <li>• 开展智慧养老赛道竞品调研与银发用户痛点分析，挖掘适老化产品机会</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider max-w-4xl">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     🚀 项目作品集 - 便当盒网格卡片布局
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="projects" class="relative py-24 px-6" style="background: var(--bg-dark);">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 reveal">项目作品集</h2>
+    <p class="text-center mb-16 reveal" style="color: var(--text-muted); font-size: 0.9rem;">Product Portfolio · From 0 to 1</p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projectGrid">
+      <!-- 项目卡片通过JS动态生成 -->
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider max-w-4xl">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     📚 科研成果板块 - 学术玻璃面板
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="research" class="relative py-24 px-6" style="background: var(--bg-dark);">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 reveal">科研成果</h2>
+    <p class="text-center mb-16 reveal" style="color: var(--text-muted); font-size: 0.9rem;">Academic Research · SSCI & International Conference</p>
+
+    <div class="space-y-6">
+      <!-- 论文1 -->
+      <div class="glass-card breathe-border p-8 reveal">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <div>
+            <h4 class="text-lg font-bold mb-1">供应链金融与企业韧性</h4>
+            <p class="text-sm" style="color: var(--text-secondary);">A类国际会议 POMS</p>
+          </div>
+          <span class="tag-pill">一作</span>
+        </div>
+        <p class="text-sm mb-3" style="color: var(--text-muted);">
+          研究方向：供应链金融机制对企业韧性的影响机制，聚焦风险传导与韧性构建路径
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-pill">供应链金融</span>
+          <span class="tag-pill">企业韧性</span>
+          <span class="tag-pill">国家社科基金项目</span>
+        </div>
+      </div>
+
+      <!-- 论文2 -->
+      <div class="glass-card breathe-border p-8 reveal">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <div>
+            <h4 class="text-lg font-bold mb-1">风险视角创新网络韧性</h4>
+            <p class="text-sm" style="color: var(--text-secondary);">SSCI 一区 Top · IF <span class="data-highlight">15.6</span></p>
+          </div>
+          <span class="tag-pill">二作</span>
+        </div>
+        <p class="text-sm mb-3" style="color: var(--text-muted);">
+          研究方向：从风险视角研究创新网络韧性，探索网络结构对企业创新风险抵御能力的影响
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-pill">创新网络</span>
+          <span class="tag-pill">韧性研究</span>
+          <span class="tag-pill">SSCI一区</span>
+          <span class="tag-pill">国家社科基金项目</span>
+        </div>
+      </div>
+
+      <!-- 论文3 -->
+      <div class="glass-card breathe-border p-8 reveal">
+        <div class="flex items-start justify-between mb-3 flex-wrap gap-2">
+          <div>
+            <h4 class="text-lg font-bold mb-1">新能源汽车协同创新网络演化研究</h4>
+            <p class="text-sm" style="color: var(--text-secondary);">SSCI 一区</p>
+          </div>
+          <span class="tag-pill">一作</span>
+        </div>
+        <p class="text-sm mb-3" style="color: var(--text-muted);">
+          研究方向：新能源汽车产业协同创新网络的动态演化机制，分析网络拓扑结构变迁与创新绩效关系
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-pill">新能源汽车</span>
+          <span class="tag-pill">协同创新</span>
+          <span class="tag-pill">网络演化</span>
+          <span class="tag-pill">国家社科基金项目</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center mt-8 text-sm" style="color: var(--text-muted);">
+      📎 以上论文均依托 <span class="data-highlight">国家社科基金项目</span>
+    </p>
+  </div>
+</section>
+
+<hr class="section-divider max-w-4xl">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     🛠️ 综合能力技能区 - 分栏磨砂玻璃面板
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="skills" class="relative py-24 px-6" style="background: var(--bg-dark);">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 reveal">综合能力</h2>
+    <p class="text-center mb-16 reveal" style="color: var(--text-muted); font-size: 0.9rem;">Skills & Competencies</p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- 1. AI产品能力 -->
+      <div class="glass-card p-6 reveal reveal-delay-1">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(157,78,221,0.12);">
+            <span class="text-lg">🤖</span>
+          </div>
+          <h3 class="font-bold text-base">AI产品能力</h3>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">AIGC广告生产投放</span><span class="data-highlight">95%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">AI Agent对商赋能</span><span class="data-highlight">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">0-1 产品搭建</span><span class="data-highlight">92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">Vibe Coding</span><span class="data-highlight">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">大模型落地</span><span class="data-highlight">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 数据分析工具 -->
+      <div class="glass-card p-6 reveal reveal-delay-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(96,165,250,0.12);">
+            <span class="text-lg">📊</span>
+          </div>
+          <h3 class="font-bold text-base">数据分析工具</h3>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">SQL</span><span class="data-highlight">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">Python</span><span class="data-highlight">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">Stata</span><span class="data-highlight">80%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">SPSS</span><span class="data-highlight">78%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 产品设计工具 -->
+      <div class="glass-card p-6 reveal reveal-delay-3">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(244,114,182,0.12);">
+            <span class="text-lg">🎨</span>
+          </div>
+          <h3 class="font-bold text-base">产品设计工具</h3>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">Nocode</span><span class="data-highlight">92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">Figma Make</span><span class="data-highlight">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">Axure</span><span class="data-highlight">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">墨刀</span><span class="data-highlight">82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">XMind</span><span class="data-highlight">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 语言能力 -->
+      <div class="glass-card p-6 reveal reveal-delay-1">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(52,211,153,0.12);">
+            <span class="text-lg">🌍</span>
+          </div>
+          <h3 class="font-bold text-base">语言能力</h3>
+        </div>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">英语六级 <span class="data-highlight">536</span></span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">大英赛国二</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">流利英文听说读写</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 综合软技能 -->
+      <div class="glass-card p-6 reveal reveal-delay-2 md:col-span-2 lg:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(251,191,36,0.12);">
+            <span class="text-lg">💡</span>
+          </div>
+          <h3 class="font-bold text-base">综合软技能</h3>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">产品思维</span><span class="data-highlight">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">数据驱动</span><span class="data-highlight">92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">项目管理</span><span class="data-highlight">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span style="color: var(--text-secondary);">行业研究</span><span class="data-highlight">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider max-w-4xl">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ⭐ 个人特质 & 荣誉补充
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="traits" class="relative py-24 px-6" style="background: var(--bg-dark);">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 reveal">个人特质</h2>
+    <p class="text-center mb-16 reveal" style="color: var(--text-muted); font-size: 0.9rem;">About Me · Beyond Work</p>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <!-- 性格标签 -->
+      <div class="glass-card p-8 reveal">
+        <h3 class="text-lg font-bold mb-5 flex items-center gap-2">
+          <span>🧬</span> 性格画像
+        </h3>
+        <div class="flex flex-wrap gap-3 mb-6">
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">🦁 E人</span>
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">⚡ 高精力人群</span>
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">🤝 社牛</span>
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">🔥 强自我驱动</span>
+        </div>
+        <ul class="text-sm space-y-2" style="color: var(--text-secondary);">
+          <li>• 责任感强，团队意识和抗压能力出色</li>
+          <li>• 条理清楚、注重逻辑</li>
+          <li>• 热爱尝试新鲜事物，适应、学习速度快</li>
+        </ul>
+      </div>
+
+      <!-- 体能素质 -->
+      <div class="glass-card p-8 reveal">
+        <h3 class="text-lg font-bold mb-5 flex items-center gap-2">
+          <span>🏔️</span> 体能与爱好
+        </h3>
+        <div class="flex flex-wrap gap-3 mb-6">
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">🧗 攀岩</span>
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">🏊 游泳</span>
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">💪 健身</span>
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">🏔 登山</span>
+          <span class="tag-pill" style="font-size:0.85rem; padding: 0.4rem 1rem;">🏸 羽毛球</span>
+        </div>
+        <p class="text-sm" style="color: var(--text-secondary);">
+          长期运动习惯，保持充沛体能与高效精力，以积极状态面对高强度工作与学习挑战
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider max-w-4xl">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     📬 联系页玻璃模块
+     ═══════════════════════════════════════════════════════════════════ -->
+<section id="contact" class="relative py-24 px-6" style="background: var(--bg-dark);">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4 reveal">联系我</h2>
+    <p class="mb-12 reveal" style="color: var(--text-muted); font-size: 0.9rem;">Get In Touch</p>
+
+    <div class="glass-card breathe-border p-10 reveal">
+      <div class="space-y-6">
+        <!-- 邮箱 -->
+        <div class="flex items-center justify-center gap-3 group cursor-pointer" onclick="copyToClipboard('guanyuyue7@163.com', this)">
+          <span class="text-xl">📧</span>
+          <div class="text-left">
+            <p class="text-xs" style="color: var(--text-muted);">邮箱</p>
+            <p class="font-medium group-hover:text-neon-glow transition-colors">guanyuyue7@163.com</p>
+          </div>
+          <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity" style="color: var(--neon);">点击复制</span>
+        </div>
+
+        <!-- 电话 -->
+        <div class="flex items-center justify-center gap-3 group cursor-pointer" onclick="copyToClipboard('17616059568', this)">
+          <span class="text-xl">📱</span>
+          <div class="text-left">
+            <p class="text-xs" style="color: var(--text-muted);">电话</p>
+            <p class="font-medium group-hover:text-neon-glow transition-colors">17616059568</p>
+          </div>
+          <span class="text-xs opacity-0 group-hover:opacity-100 transition-opacity" style="color: var(--neon);">点击复制</span>
+        </div>
+
+        <!-- 社交链接 -->
+        <div class="flex items-center justify-center gap-4 pt-4 flex-wrap">
+          <a href="#" id="githubLink" target="_blank" class="btn-glass text-sm py-2 px-5 flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="#" id="paper1Link" target="_blank" class="btn-glass text-sm py-2 px-5 flex items-center gap-2">
+            📄 论文1
+          </a>
+          <a href="#" id="paper2Link" target="_blank" class="btn-glass text-sm py-2 px-5 flex items-center gap-2">
+            📄 论文2
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     🦶 页脚
+     ═══════════════════════════════════════════════════════════════════ -->
+<footer class="py-10 px-6 text-center" style="border-top: 1px solid rgba(157,78,221,0.06);">
+  <p class="text-sm" style="color: var(--text-muted);">
+    © 2027届 管玉月 · AIGC Product Portfolio
+  </p>
+  <p class="text-xs mt-2" style="color: var(--text-muted); opacity: 0.5;">
+    Built with Vibe Coding · Apple Liquid Glass Design
+  </p>
+</footer>
+
+<!-- 🔝 回到顶部悬浮玻璃按钮 -->
+<!-- 🌗 右上角浮动护眼模式切换按钮 -->
+<div class="theme-toggle-float light" id="themeToggle" title="切换护眼模式">
+  <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.73 12.73l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b76eff" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+</div>
+
+<style>
+.theme-toggle-float {
+  position: fixed;
+  top: 0.75rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(157,78,221,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 60;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+.theme-toggle-float:hover {
+  border-color: rgba(157,78,221,0.4);
+  transform: scale(1.08);
+  box-shadow: 0 4px 20px rgba(157,78,221,0.15);
+}
+.theme-toggle-float .icon-sun { display: block; }
+.theme-toggle-float .icon-moon { display: none; }
+/* 深色(护眼)模式时显示月亮图标 */
+body:not(.light-mode) .theme-toggle-float .icon-sun { display: none; }
+body:not(.light-mode) .theme-toggle-float .icon-moon { display: block; }
+</style>
+
+<div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--neon);">
+    <path d="M10 16V4m0 0l-5 5m5-5l5 5"/>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ⚙️ JavaScript - 视差滚动、呼吸动画、交互逻辑
+     ═══════════════════════════════════════════════════════════════════ -->
+<script>
+// ── 项目作品集数据 ──
+const projects = [
+  {
+    name: '直播AIGC广告全链路生产投放优化',
+    track: 'AIGC广告 · 字节跳动',
+    features: 'AIGC素材自动生成→智能投放→动态优化策略',
+    results: '素材消耗 1k→7w/d，渗透率提升2.5pp',
+    tech: 'AIGC · 数据看板 · 动态投放',
+    imgIdx: 0,
+  },
+  {
+    name: '游戏短视频AIGC素材生产策略',
+    track: 'AIGC素材 · 字节跳动',
+    features: '自动化生产管线、素材质量评分体系',
+    results: 'AIGC素材投放消耗渗透提升2.5pp',
+    tech: 'AIGC · 大盘分析 · 自动化管线',
+    imgIdx: 1,
+  },
+  {
+    name: '巨量有戏IP漫剧全域自动化',
+    track: '短漫剧平台 · 字节跳动',
+    features: 'IP版权→AI自动生产→全域分发链路',
+    results: '首周服务4家版权客户',
+    tech: 'AI内容生成 · 全域分发 · IP运营',
+    imgIdx: 2,
+  },
+  {
+    name: '酒店RMS精细化收益定价系统',
+    track: 'OTA收益 · 美团',
+    features: '动态定价算法、商家经营看板、收益数据可视化',
+    results: '商家GMV提升6%+，85%商家排名上涨',
+    tech: '收益管理 · 定价算法 · 数据可视化',
+    imgIdx: 3,
+  },
+  {
+    name: '商家端AI定价Agent经营赋能',
+    track: 'AI Agent · 美团',
+    features: '大模型+规则引擎赋能商家智能定价',
+    results: 'AI定价建议采纳率持续提升',
+    tech: 'AI Agent · LLM · 规则引擎',
+    imgIdx: 4,
+  },
+  {
+    name: '天美AI Agent研发项目管理',
+    track: '项目管理 · 腾讯',
+    features: '项目进度追踪、风险预警、研发流程优化',
+    results: '任务完成率60%→90%-100%',
+    tech: '项目管理 · AI Agent · 流程优化',
+    imgIdx: 5,
+  },
+  {
+    name: 'B端AI内容生产分发平台',
+    track: 'AI中台 · 彩讯科技',
+    features: '0-1搭建，AI内容自动化生产与多渠道分发',
+    results: '0-1完整产品落地',
+    tech: 'AI内容生成 · 多渠道分发 · B端SaaS',
+    imgIdx: 6,
+  },
+  {
+    name: '企业智能合规审鉴系统',
+    track: '企业合规 · 彩讯科技',
+    features: '内容合规自动审核与风控',
+    results: '保障企业内容合规管控',
+    tech: '审核 · 合规风控',
+    imgIdx: 7,
+  },
+  {
+    name: 'AaaS云服务能力超市三端重构',
+    track: '云服务 · 彩讯科技',
+    features: '商家端、用户端、运营端三端产品重构',
+    results: '三端体验统一，能力超市迭代完成',
+    tech: 'SaaS重构 · 三端协同 · 云服务',
+    imgIdx: 8,
+  },
+];
+
+// ── 动态渲染项目卡片 ──
+function renderProjects() {
+  const grid = document.getElementById('projectGrid');
+  if (!grid) return;
+  grid.innerHTML = projects.map((p, i) => `
+    <div class="glass-card breathe-border overflow-hidden reveal reveal-delay-${(i % 4) + 1}">
+      <!-- 【替换对应项目截图】 -->
+      <div class="h-44 overflow-hidden relative" style="background: rgba(157,78,221,0.05);">
+        <img src="${CONFIG.projectImages[p.imgIdx]}" alt="${p.name}"
+             class="w-full h-full object-cover opacity-70 transition-all duration-500 hover:opacity-90 hover:scale-105"
+             onerror="this.style.display='none'">
+        <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(7,7,12,0.7), transparent);"></div>
+        <span class="absolute top-3 left-3 tag-pill text-xs">${p.track}</span>
+      </div>
+      <div class="p-5">
+        <h4 class="font-bold text-base mb-2">${p.name}</h4>
+        <p class="text-xs mb-3" style="color: var(--text-secondary);">${p.features}</p>
+        <p class="text-xs mb-3" style="color: var(--neon-glow); font-weight: 600;">📈 ${p.results}</p>
+        <div class="flex flex-wrap gap-1.5">
+          ${p.tech.split(' · ').map(t => `<span class="tag-pill" style="font-size:0.65rem; padding: 0.15rem 0.5rem;">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── 配置链接 ──
+function applyConfig() {
+  const avatarImg = document.getElementById('avatarImg');
+  if (avatarImg && CONFIG.avatarUrl) avatarImg.src = CONFIG.avatarUrl;
+
+  const resumeBtn = document.getElementById('resumeDownloadBtn');
+  if (resumeBtn && CONFIG.resumePdfUrl !== '#') {
+    resumeBtn.href = CONFIG.resumePdfUrl;
+    resumeBtn.onclick = null;
+  }
+
+  const ghLink = document.getElementById('githubLink');
+  if (ghLink && CONFIG.githubUrl) ghLink.href = CONFIG.githubUrl;
+
+  const p1Link = document.getElementById('paper1Link');
+  if (p1Link && CONFIG.paper1Url) p1Link.href = CONFIG.paper1Url;
+
+  const p2Link = document.getElementById('paper2Link');
+  if (p2Link && CONFIG.paper2Url) p2Link.href = CONFIG.paper2Url;
+}
+
+// ── 导航栏滚动加深 ──
+function handleNavScroll() {
+  const nav = document.getElementById('navbar');
+  if (!nav) return;
+  if (window.scrollY > 50) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+}
+
+// ── 回到顶部按钮 ──
+function handleBackToTop() {
+  const btn = document.getElementById('backToTop');
+  if (!btn) return;
+  if (window.scrollY > 600) {
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
+}
+
+// ── 视差滚动效果 ──
+function handleParallax() {
+  const heroGrid = document.getElementById('heroGrid');
+  if (heroGrid) {
+    const scrollY = window.scrollY;
+    heroGrid.style.transform = `translateY(${scrollY * 0.3}px)`;
+  }
+}
+
+// ── 滚动淡入 IntersectionObserver ──
+function initRevealObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ── 技能进度条动画 ──
+function initSkillBars() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fills = entry.target.querySelectorAll('.skill-bar-fill');
+        fills.forEach(fill => {
+          const w = fill.getAttribute('data-width');
+          if (w) {
+            setTimeout(() => { fill.style.width = w + '%'; }, 200);
+          }
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.glass-card').forEach(card => {
+    if (card.querySelector('.skill-bar-fill')) {
+      observer.observe(card);
+    }
+  });
+}
+
+// ── 明暗模式切换 ──
+function initThemeToggle() {
+  const toggle = document.getElementById('themeToggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const isLight = document.body.classList.contains('light-mode');
+      if (isLight) {
+        document.body.classList.remove('light-mode');
+        showToast('🌙 已切换为护眼深色模式');
+      } else {
+        document.body.classList.add('light-mode');
+        showToast('☀️ 已切换为浅色模式');
+      }
+    });
+  }
+}
+
+// ── 移动端菜单 ──
+function initMobileMenu() {
+  const btn = document.getElementById('hamburgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  if (!btn || !menu) return;
+
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('open');
+  });
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobileMenu');
+  if (menu) menu.classList.remove('open');
+}
+
+// ── 复制到剪贴板 ──
+// ── Toast 提示 ──
+function showToast(msg) {
+  let toast = document.querySelector('.toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => { toast.classList.remove('show'); }, 2000);
+}
+
+function copyToClipboard(text, el) {
+  navigator.clipboard.writeText(text).then(() => {
+    const hint = el.querySelector('span:last-child');
+    if (hint) {
+      const orig = hint.textContent;
+      hint.textContent = '✓ 已复制';
+      hint.style.opacity = '1';
+      setTimeout(() => {
+        hint.textContent = orig;
+        hint.style.opacity = '';
+      }, 1500);
+    }
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+}
+
+// ── 主初始化 ──
+document.addEventListener('DOMContentLoaded', () => {
+  renderProjects();
+  applyConfig();
+  initThemeToggle();
+  initMobileMenu();
+
+  // 初始skill bar宽度为0
+  document.querySelectorAll('.skill-bar-fill').forEach(f => { f.style.width = '0%'; });
+
+  // 延迟初始化observer（等动态内容渲染完毕）
+  requestAnimationFrame(() => {
+    initRevealObserver();
+    initSkillBars();
+  });
+});
+
+// ── 滚动事件（节流） ──
+let scrollTicking = false;
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(() => {
+      handleNavScroll();
+      handleBackToTop();
+      handleParallax();
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
+}, { passive: true });
+</script>
+
+</body>
+</html>
